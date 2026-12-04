@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteVille — Curated Bistro Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="menu" class="has-bottom-bar">
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span>
+          <span class="brand-title">TasteVille</span>
+          <span class="brand-sub">Contemporary Bistro &amp; Kitchen</span>
+        </span>
+      </a>
+      <div class="topbar__actions">
+        <div class="guest-badge" aria-live="polite">
+          <span class="guest-badge__dot" aria-hidden="true"></span>
+          <span id="guestBadgeText">Guest • Table #1</span>
+        </div>
+        <a href="index.html" class="btn btn--ghost-light">Edit Check-In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <nav class="flow-steps" aria-label="Ordering flow">
+        <span class="flow-step flow-step--done">✓ Check-In</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--active">2. Curated Menu</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">3. Order Review</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">4. Payment</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">5. Receipt &amp; Feedback</span>
+      </nav>
+
+      <div class="menu-header">
+        <div>
+          <h1>Today’s Bistro Menu</h1>
+          <p>Customize spice levels, select add-ons, and build your table order in real time.</p>
+        </div>
+      </div>
+
+      <!-- Smart Search & Filter Controls -->
+      <section class="filter-bar" aria-label="Menu search and filters">
+        <div class="filter-bar__controls">
+          <div class="search-input-wrap">
+            <span class="search-input-wrap__icon" aria-hidden="true">🔍</span>
+            <input
+              id="menuSearchInput"
+              type="search"
+              class="form-control"
+              placeholder="Search dishes by name (e.g., Paneer, Salmon, Risotto)..."
+              aria-label="Search dishes by name"
+            >
+          </div>
+
+          <select id="courseFilter" class="form-control" aria-label="Filter by course">
+            <option value="all">All Courses</option>
+            <option value="Starters">Starters</option>
+            <option value="Mains">Mains</option>
+            <option value="Desserts">Desserts</option>
+          </select>
+
+          <select id="sectionFilter" class="form-control" aria-label="Filter by dietary section">
+            <option value="all">All Sections</option>
+            <option value="veg">Pure Veg Section</option>
+            <option value="nonveg">Non-Veg Section</option>
+          </select>
+        </div>
+
+        <div class="filter-bar__chips">
+          <div class="chips-group">
+            <button
+              type="button"
+              id="popularOnlyBtn"
+              class="filter-chip filter-chip--popular"
+              aria-pressed="false"
+            >
+              🔥 Popular Dishes Only
+            </button>
+            <button
+              type="button"
+              id="hideSoldOutBtn"
+              class="filter-chip"
+              aria-pressed="false"
+            >
+              Hide Sold Out Items
+            </button>
+          </div>
+          <span id="filterResultsMeta" class="filter-results-meta">Showing 11 of 11 dishes</span>
+        </div>
+      </section>
+
+      <!-- Empty Filter State -->
+      <div id="emptyMenuState" class="card empty-banner" hidden>
+        <h3>No dishes match your active filters</h3>
+        <p>Try clearing your search query or switching back to All Courses &amp; All Sections.</p>
+      </div>
+
+      <!-- Pure Vegetarian Section (Strict HTML Table) -->
+      <section id="vegSection" class="menu-section" aria-labelledby="vegSectionTitle">
+        <div class="menu-section__banner menu-section__banner--veg">
+          <div class="menu-section__title">
+            <span aria-hidden="true">🟢</span>
+            <h2 id="vegSectionTitle">Pure Vegetarian Section</h2>
+          </div>
+          <span id="vegCountBadge" class="section-count-badge">6 Dishes</span>
+        </div>
+        <div class="table-card">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Dish &amp; Description</th>
+                <th scope="col">Availability</th>
+                <th scope="col">Customization</th>
+                <th scope="col">Unit Price</th>
+                <th scope="col">Quantity &amp; Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="vegTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Non-Vegetarian Section (Strict HTML Table) -->
+      <section id="nonVegSection" class="menu-section" aria-labelledby="nonVegSectionTitle">
+        <div class="menu-section__banner menu-section__banner--nonveg">
+          <div class="menu-section__title">
+            <span aria-hidden="true">🔴</span>
+            <h2 id="nonVegSectionTitle">Non-Vegetarian Section</h2>
+          </div>
+          <span id="nonVegCountBadge" class="section-count-badge">5 Dishes</span>
+        </div>
+        <div class="table-card">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Dish &amp; Description</th>
+                <th scope="col">Availability</th>
+                <th scope="col">Customization</th>
+                <th scope="col">Unit Price</th>
+                <th scope="col">Quantity &amp; Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="nonVegTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Sticky Bottom Order Bar -->
+  <footer class="bottom-order-bar" aria-live="polite">
+    <div class="container bottom-order-bar__inner">
+      <div class="bottom-order-bar__stats">
+        <div>
+          <span class="order-stat__label">Selected Items</span>
+          <span id="bottomItemCount" class="order-stat__value">0 Items</span>
+        </div>
+        <div>
+          <span class="order-stat__label">Total Amount (incl. 5% GST)</span>
+          <span id="bottomGrandTotal" class="order-stat__value order-stat__value--gold">₹0</span>
+        </div>
+      </div>
+      <button type="button" id="goToCheckoutBtn" class="btn btn--primary btn--lg" disabled>
+        Review Order &amp; Checkout →
+      </button>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

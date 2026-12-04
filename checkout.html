@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteVille — Order Review &amp; Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="checkout">
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span>
+          <span class="brand-title">TasteVille</span>
+          <span class="brand-sub">Contemporary Bistro &amp; Kitchen</span>
+        </span>
+      </a>
+      <div class="topbar__actions">
+        <div class="guest-badge" aria-live="polite">
+          <span class="guest-badge__dot" aria-hidden="true"></span>
+          <span id="guestBadgeText">Guest • Table #1</span>
+        </div>
+        <a href="menu.html" class="btn btn--ghost-light">← Back to Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <nav class="flow-steps" aria-label="Ordering flow">
+        <span class="flow-step flow-step--done">✓ Check-In</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--done">✓ Menu</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--active">3. Order Review</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">4. Payment</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">5. Receipt &amp; Feedback</span>
+      </nav>
+
+      <div class="menu-header">
+        <div>
+          <h1>Review Your Table Order</h1>
+          <p>Adjust quantities or remove dishes below—your bill recalculates automatically.</p>
+        </div>
+        <span id="checkoutItemCount" class="section-count-badge">0 items</span>
+      </div>
+
+      <div class="checkout-layout">
+        <section class="card" aria-label="Selected dishes">
+          <div id="checkoutEmptyState" class="empty-banner" hidden>
+            <h3>Your order tray is currently empty</h3>
+            <p style="margin-bottom: 18px;">Explore our Pure Veg and Non-Veg kitchens to add dishes to your table.</p>
+            <a href="menu.html" class="btn btn--primary">+ Browse TasteVille Menu</a>
+          </div>
+          <div id="checkoutItemsList" class="checkout-items-list"></div>
+        </section>
+
+        <aside class="card summary-card" aria-labelledby="billSummaryTitle">
+          <div class="card__body">
+            <h2 id="billSummaryTitle">Bill Summary</h2>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Item Subtotal</span>
+                <strong id="checkoutSubtotal">₹0</strong>
+              </div>
+              <div class="summary-row">
+                <span>GST (5%)</span>
+                <strong id="checkoutGst">₹0</strong>
+              </div>
+              <div class="summary-row summary-row--total">
+                <span>Grand Total</span>
+                <span id="checkoutGrandTotal">₹0</span>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <button type="button" id="confirmPayBtn" class="btn btn--primary btn--lg" disabled>
+                Confirm Order &amp; Pay →
+              </button>
+              <a href="menu.html" class="btn btn--secondary">
+                + Add More Dishes
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

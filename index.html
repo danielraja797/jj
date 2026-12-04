@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteVille — Welcome &amp; Table Check-In</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="welcome">
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span>
+          <span class="brand-title">TasteVille</span>
+          <span class="brand-sub">Contemporary Bistro &amp; Kitchen</span>
+        </span>
+      </a>
+      <div class="topbar__actions">
+        <a href="menu.html" class="btn btn--ghost-light">Browse Menu →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <nav class="flow-steps" aria-label="Ordering flow">
+        <span class="flow-step flow-step--active">1. Table Check-In</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">2. Curated Menu</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">3. Order Review</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">4. Payment</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">5. Receipt &amp; Feedback</span>
+      </nav>
+
+      <section class="hero-welcome" aria-labelledby="heroTitle">
+        <div class="hero-welcome__content">
+          <div>
+            <span class="hero-eyebrow">Est. 2026 • Artisan Dining Experience</span>
+            <h1 id="heroTitle">TasteVille</h1>
+            <p class="hero-tagline">
+              Slow-crafted Indian heritage meets contemporary continental bistro dining.
+              Check in at your table to explore today’s kitchen selections and order directly.
+            </p>
+          </div>
+          <div class="rating-pill" aria-live="polite">
+            <div class="rating-pill__score">
+              <span class="rating-pill__star" aria-hidden="true">⭐</span>
+              <span id="heroRatingScore">4.7 / 5.0</span>
+            </div>
+            <p class="rating-pill__meta" id="heroRatingCount">Based on 3 verified reviews</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="welcome-grid">
+        <section class="card" aria-labelledby="checkinTitle">
+          <div class="card__body">
+            <div class="section-heading">
+              <h2 id="checkinTitle">Table Session Check-In</h2>
+              <p>Enter your dining details so our kitchen can route your order right to your table.</p>
+            </div>
+
+            <form id="checkinForm" class="form-grid" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="guestName">
+                  Your Name <span class="form-label__req">*</span>
+                </label>
+                <input
+                  id="guestName"
+                  name="guestName"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g., Ananya Sharma"
+                  autocomplete="name"
+                  required
+                >
+                <span id="guestNameError" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="tableNumber">
+                    Table Number <span class="form-label__req">*</span>
+                  </label>
+                  <input
+                    id="tableNumber"
+                    name="tableNumber"
+                    type="number"
+                    min="1"
+                    max="20"
+                    step="1"
+                    class="form-control"
+                    placeholder="1 – 20"
+                    required
+                  >
+                  <span class="form-hint">Tables 1 through 20</span>
+                  <span id="tableNumberError" class="field-error" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="preferredSection">
+                    Preferred Menu Section
+                  </label>
+                  <select id="preferredSection" name="preferredSection" class="form-control">
+                    <option value="Full Menu">Full Menu</option>
+                    <option value="Pure Vegetarian Only">Pure Vegetarian Only</option>
+                    <option value="Non-Vegetarian Only">Non-Vegetarian Only</option>
+                  </select>
+                  <span class="form-hint">Can be adjusted anytime on the menu</span>
+                </div>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn--primary btn--lg">
+                  Continue to TasteVille Menu →
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <aside class="editorial-highlights" aria-label="Bistro highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon" aria-hidden="true">🟢</div>
+            <div>
+              <h3>Separate Pure Veg &amp; Non-Veg Kitchens</h3>
+              <p>Dedicated preparation tables ensure Vegetarian and Non-Vegetarian dishes are never mixed.</p>
+            </div>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon" aria-hidden="true">🔥</div>
+            <div>
+              <h3>Live Kitchen Availability &amp; Custom Spice</h3>
+              <p>Real-time stock indicators, custom spice levels, and artisanal add-ons calculated instantly.</p>
+            </div>
+          </div>
+
+          <div class="highlight-item">
+            <div class="highlight-icon" aria-hidden="true">🧾</div>
+            <div>
+              <h3>Instant Digital Receipt &amp; Diner Wall</h3>
+              <p>Transparent 5% GST billing, flexible payment options, and live dish-specific reviews.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

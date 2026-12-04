@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteVille — Order Confirmed &amp; Customer Feedback</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="confirmation">
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span>
+          <span class="brand-title">TasteVille</span>
+          <span class="brand-sub">Contemporary Bistro &amp; Kitchen</span>
+        </span>
+      </a>
+      <div class="topbar__actions">
+        <div class="guest-badge" aria-live="polite">
+          <span class="guest-badge__dot" aria-hidden="true"></span>
+          <span id="guestBadgeText">Guest • Table #1</span>
+        </div>
+        <button type="button" id="startNewOrderBtn" class="btn btn--ghost-light">
+          Start New Order
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <nav class="flow-steps" aria-label="Ordering flow">
+        <span class="flow-step flow-step--done">✓ Check-In</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--done">✓ Menu</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--done">✓ Review</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--done">✓ Payment</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--active">5. Receipt &amp; Feedback</span>
+      </nav>
+
+      <!-- Order Confirmed Banner -->
+      <section class="confirmed-banner" aria-labelledby="confirmedTitle">
+        <div class="confirmed-banner__left">
+          <div class="confirmed-check" aria-hidden="true">✓</div>
+          <div>
+            <h1 id="confirmedTitle">Order Confirmed &amp; Payment Successful!</h1>
+            <p>Our chefs have received your ticket and started fresh preparation for your table.</p>
+          </div>
+        </div>
+        <div class="confirmed-meta-badges">
+          <div class="meta-pill">
+            <span>Order ID</span>
+            <strong id="confirmedOrderId">#TV-1042</strong>
+          </div>
+          <div class="meta-pill">
+            <span>Payment Method</span>
+            <strong id="confirmedPaymentMethod">UPI / QR Scan</strong>
+          </div>
+          <div class="meta-pill">
+            <span>Est. Prep Time</span>
+            <strong>15–20 mins</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashed Digital Receipt -->
+      <section class="receipt-card" aria-labelledby="receiptTitle">
+        <div class="receipt-header">
+          <div>
+            <h2 id="receiptTitle">TasteVille Digital Receipt</h2>
+            <p id="receiptGuestMeta" style="font-size: 0.88rem; color: var(--ink-secondary); margin-top: 3px;">
+              Guest • Table #1
+            </p>
+          </div>
+          <div class="receipt-header__meta">
+            <strong id="receiptOrderId">Order #TV-1042</strong>
+            <div>All prices inclusive of applicable taxes</div>
+          </div>
+        </div>
+
+        <div id="receiptItemsList" class="receipt-items"></div>
+
+        <div class="receipt-totals">
+          <div class="summary-row">
+            <span>Item Subtotal</span>
+            <span id="receiptSubtotal">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>GST (5%)</span>
+            <span id="receiptGst">₹0</span>
+          </div>
+          <div class="receipt-totals__grand">
+            <span>Total Paid</span>
+            <span id="receiptGrandTotal">₹0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Dish-Specific Feedback & Live Customer Wall -->
+      <div class="feedback-grid">
+        <section class="card" aria-labelledby="feedbackFormTitle">
+          <div class="card__body">
+            <div class="section-heading">
+              <h2 id="feedbackFormTitle">Share Your Dish Feedback</h2>
+              <p>Tell us how your dish tasted—your review appears live on our diner wall.</p>
+            </div>
+
+            <div id="fbSuccessNote" class="feedback-success-note" role="status" aria-live="polite">
+              Thank you! Your verified review has been posted to the TasteVille Diner Wall.
+            </div>
+
+            <form id="feedbackForm" class="form-grid" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="fbName">
+                    Name <span class="form-label__req">*</span>
+                  </label>
+                  <input id="fbName" type="text" class="form-control" required>
+                  <span id="fbNameError" class="field-error" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="fbTable">
+                    Table No. <span class="form-label__req">*</span>
+                  </label>
+                  <input id="fbTable" type="number" min="1" max="20" step="1" class="form-control" required>
+                  <span id="fbTableError" class="field-error" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="fbDish">Dish Tried</label>
+                <select id="fbDish" class="form-control"></select>
+              </div>
+
+              <div class="form-field">
+                <span class="form-label">
+                  Star Rating <span class="form-label__req">*</span>
+                </span>
+                <div
+                  id="starPicker"
+                  class="star-picker"
+                  role="radiogroup"
+                  aria-label="Rate this dish from 1 to 5 stars"
+                >
+                  <button type="button" class="star-btn" data-value="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+                  <button type="button" class="star-btn" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+                  <button type="button" class="star-btn" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+                  <button type="button" class="star-btn" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+                  <button type="button" class="star-btn" data-value="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+                </div>
+                <span id="fbRatingError" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="fbComment">
+                  Comments <span class="form-label__req">*</span>
+                </label>
+                <textarea
+                  id="fbComment"
+                  rows="3"
+                  class="form-control"
+                  placeholder="How were the flavours, spice balance, and presentation? (min 10 characters)"
+                  required
+                ></textarea>
+                <span id="fbCommentError" class="field-error" role="alert"></span>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn--primary btn--lg">
+                  Submit Diner Review →
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="feedbackWallTitle">
+          <div class="card__body">
+            <div class="wall-header">
+              <div>
+                <h2 id="feedbackWallTitle">Live Customer Feedback Wall</h2>
+                <p style="font-size: 0.87rem; color: var(--ink-secondary); margin-top: 3px;">
+                  Real-time reviews from tonight’s TasteVille tables
+                </p>
+              </div>
+              <span id="wallRatingText" class="wall-rating-badge" aria-live="polite">
+                ⭐ 4.7 / 5.0 (3 Reviews)
+              </span>
+            </div>
+
+            <div id="reviewsWall" class="reviews-wall"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

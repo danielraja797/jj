@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TasteVille — Payment Gateway</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="payment">
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">TV</span>
+        <span>
+          <span class="brand-title">TasteVille</span>
+          <span class="brand-sub">Contemporary Bistro &amp; Kitchen</span>
+        </span>
+      </a>
+      <div class="topbar__actions">
+        <div class="guest-badge" aria-live="polite">
+          <span class="guest-badge__dot" aria-hidden="true"></span>
+          <span id="guestBadgeText">Guest • Table #1</span>
+        </div>
+        <a href="checkout.html" class="btn btn--ghost-light">← Review Order</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container container--narrow">
+      <nav class="flow-steps" aria-label="Ordering flow">
+        <span class="flow-step flow-step--done">✓ Check-In</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--done">✓ Menu</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--done">✓ Review</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step flow-step--active">4. Payment</span>
+        <span class="flow-step__sep" aria-hidden="true">›</span>
+        <span class="flow-step">5. Receipt &amp; Feedback</span>
+      </nav>
+
+      <div id="paymentEmptyWarning" class="card empty-banner" style="margin-bottom: 22px;" hidden>
+        <h3>No active items to pay for</h3>
+        <p style="margin-bottom: 16px;">Your cart is empty. Add dishes from the menu before completing payment.</p>
+        <a href="menu.html" class="btn btn--primary">Return to Menu</a>
+      </div>
+
+      <section class="card" aria-labelledby="paymentHeading">
+        <div class="payment-card-header">
+          <div>
+            <h1 id="paymentHeading">Complete Payment</h1>
+            <p style="font-size: 0.86rem; color: rgba(246, 242, 235, 0.78); margin-top: 3px;">
+              Subtotal <span id="paymentSubtotal">₹0</span> + 5% GST <span id="paymentGst">₹0</span>
+            </p>
+          </div>
+          <div class="payable-box">
+            <span class="payable-box__label">Payable Grand Total</span>
+            <span id="paymentGrandTotal" class="payable-box__amount">₹0</span>
+          </div>
+        </div>
+
+        <div class="card__body">
+          <form id="paymentForm" novalidate>
+            <div class="payment-methods" role="radiogroup" aria-label="Choose a payment method">
+              <!-- Option 1: UPI / QR Scan -->
+              <div id="optionUpi" class="payment-option is-selected">
+                <label class="payment-option__label" for="radioUpi">
+                  <input id="radioUpi" type="radio" name="paymentMethod" value="upi" checked>
+                  <span>
+                    UPI / QR Scan
+                    <span class="payment-option__sub">GPay, PhonePe, Paytm, or BHIM UPI ID</span>
+                  </span>
+                </label>
+                <div id="upiExtra" class="payment-option__extra">
+                  <div class="form-field">
+                    <label class="form-label" for="upiIdInput">
+                      Enter UPI ID <span class="form-label__req">*</span>
+                    </label>
+                    <input
+                      id="upiIdInput"
+                      type="text"
+                      class="form-control"
+                      placeholder="e.g., ananya@okhdfcbank"
+                      autocomplete="off"
+                    >
+                    <span id="upiIdError" class="field-error" role="alert"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Option 2: Credit / Debit Card -->
+              <div id="optionCard" class="payment-option">
+                <label class="payment-option__label" for="radioCard">
+                  <input id="radioCard" type="radio" name="paymentMethod" value="card">
+                  <span>
+                    Credit / Debit Card
+                    <span class="payment-option__sub">Visa, Mastercard, or RuPay (16-digit card number)</span>
+                  </span>
+                </label>
+                <div id="cardExtra" class="payment-option__extra" hidden>
+                  <div class="form-field">
+                    <label class="form-label" for="cardNumberInput">
+                      16-Digit Card Number <span class="form-label__req">*</span>
+                    </label>
+                    <input
+                      id="cardNumberInput"
+                      type="text"
+                      inputmode="numeric"
+                      maxlength="19"
+                      class="form-control"
+                      placeholder="1234 5678 9012 3456"
+                      autocomplete="cc-number"
+                    >
+                    <span id="cardNumberError" class="field-error" role="alert"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Option 3: Pay at Counter -->
+              <div id="optionCounter" class="payment-option">
+                <label class="payment-option__label" for="radioCounter">
+                  <input id="radioCounter" type="radio" name="paymentMethod" value="counter">
+                  <span>
+                    Pay at Counter
+                    <span class="payment-option__sub">Settle via cash or card machine with your host after dining</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="payment-actions">
+              <a href="checkout.html" class="btn btn--secondary">← Modify Order</a>
+              <button type="submit" id="makePaymentBtn" class="btn btn--primary btn--lg">
+                Make Payment →
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
